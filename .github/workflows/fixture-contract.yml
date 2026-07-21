@@ -1,0 +1,17 @@
+name: Fixture contract
+
+"on":
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the protected fixture task
+        run: |
+          grep -qx 'status: complete' fixture-task.md
